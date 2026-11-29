@@ -41,8 +41,8 @@ https address the user typed. Now the backend hosts it:
   so the answer is cached for good, unlike the API's `no-store`.
 - **A named volume, not the source tree or object storage.** The `pictures`
   volume is in the shared compose file, so dev and prod both have it; the
-  image creates the directory owned by `node`, so rootless Podman can write
-  it (same reason as `backend_dist`). A storage service would be one more
+  image creates the directory owned by `node`, so the backend can write it
+  whatever the host user (same reason as `backend_dist`). A storage service would be one more
   container for a single small file per user.
 - **Nullable column.** HYP-38 first planned `NOT NULL` with a stored default
   image. `null` plus the initial drawn by the client gives the same default

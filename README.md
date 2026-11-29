@@ -40,12 +40,12 @@ in [`docs/README.md`](docs/README.md).
 - **Task runner**: [GNU Make](https://www.gnu.org/software/make/) wrapping the npm scripts
 - **Git hooks**: a versioned pre-commit hook (`.githooks/`, see `CONTRIBUTING.md`) blocks commits that aren't formatted/linted
 - **CI**: [GitHub Actions](https://github.com/features/actions) - lint/format/type-check/test/build on every push and PR, plus [Gitleaks](https://github.com/gitleaks/gitleaks) secret scanning and [Dependabot](https://docs.github.com/en/code-security/dependabot) for dependency updates
-- **Containers**: [Docker](https://www.docker.com) / [Podman](https://podman.io)-compatible compose files (Postgres, backend, frontend, edge proxy): a shared `docker-compose.yml`, the dev stack in `docker-compose.dev.yml` (`make up`), the prod build in `docker-compose.prod.yml` (`make up-prod`), see ADR-0013.
+- **Containers**: [Docker](https://www.docker.com) Compose files (Postgres, backend, frontend, edge proxy): a shared `docker-compose.yml`, the dev stack in `docker-compose.dev.yml` (`make up`), the prod build in `docker-compose.prod.yml` (`make up-prod`), see ADR-0013.
 
 ## Prerequisites
 
 - [Node.js](https://nodejs.org) 24, the version the images run - for the host-side gates (`make verify`, `make test-e2e`, `make test-api`) and non-Docker runs
-- [Docker](https://www.docker.com) or [Podman](https://podman.io) (with `podman-compose`)
+- [Docker](https://www.docker.com) with the Compose v2 plugin
 - [GNU Make](https://www.gnu.org/software/make/)
 
 ## Repo structure
@@ -73,7 +73,7 @@ Two independent packages (`backend/`, `frontend/`), each with its own
 
 ## Running the project
 
-**With Docker/Podman (recommended - matches the actual dev environment):**
+**With Docker (recommended - matches the actual dev environment):**
 
 ```sh
 cp .env.example .env   # first time only, fill in real values
@@ -81,8 +81,6 @@ make up                 # db, backend and frontend on the internal network, the 
 ```
 
 The app is served only through the edge proxy at **https://localhost:8443** (self-signed certificate: accept the browser warning once; `http://localhost:8080` redirects there). The backend and the frontend publish no host port (`docs/adr/0009-nginx-edge-proxy-with-tls.md`). Sign-in with 42 and GitHub needs your own OAuth apps: [`docs/onboarding.md`](docs/onboarding.md) > Getting it running.
-
-`make up` auto-detects `docker compose` vs `podman-compose` (see the Makefile) - same command works on Docker or Podman.
 
 **Without containers (backend/frontend only, no Postgres, so anything that
 touches the database fails; use `make up` for real work):**
@@ -100,7 +98,7 @@ make dev-frontend     # run the Vite dev server (http://localhost:5173)
 | `make install` | Install root tooling (TypeScript LSP, Bruno CLI), backend + frontend dependencies, set up git hooks |
 | `make dev-backend` | Run the NestJS API in watch mode (no containers) |
 | `make dev-frontend` | Run the Vite dev server (no containers) |
-| `make up` | Compose up (db + backend + frontend), dev stack, Docker or Podman |
+| `make up` | Compose up (db + backend + frontend), dev stack |
 | `make up-prod` | The prod stack: built backend, SPA as static files, no mounted source (ADR-0013) |
 | `make down` | Compose down |
 | `make ps` | Compose ps |

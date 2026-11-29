@@ -33,7 +33,7 @@ server {
     # resolved at start would keep pointing at the old one (502 until the proxy
     # restarted, HYP-81). The resolver is the container's own DNS, read from
     # /etc/resolv.conf by the image (NGINX_ENTRYPOINT_LOCAL_RESOLVERS in the
-    # Dockerfile): 127.0.0.11 on Docker, aardvark-dns on Podman. A variable in
+    # Dockerfile): 127.0.0.11 on Docker. A variable in
     # proxy_pass is what makes nginx use it.
     resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
     set $backend http://backend:3000;

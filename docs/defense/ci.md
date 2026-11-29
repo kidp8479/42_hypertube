@@ -109,7 +109,5 @@ Questions an evaluator may ask:
   429s) are proved at their real values by a Jest HTTP spec
   (`backend/src/auth/auth.throttle.spec.ts`), and the env schema pins the
   multiplier to 1 in production.
-- CI runs Docker only. The school machine's Podman is checked with
-  `podman-compose config`, not by a CI job.
 - Dependabot security updates (automatic fix PRs), GitHub secret scanning and
   push protection are off: Gitleaks covers secrets in commits.
