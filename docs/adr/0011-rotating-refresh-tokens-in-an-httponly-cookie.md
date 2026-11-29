@@ -34,7 +34,7 @@ session on the server.
   refreshing at once are not read as theft.
 - **Lifetimes.** 7 days sliding (`REFRESH_EXPIRES_IN`, how long a session may sit
   idle) and 30 days at most from the login.
-- **The cookie.** `HttpOnly`, `Secure` over HTTPS, `SameSite=Strict`, scoped to
+- **The cookie.** `HttpOnly`, `Secure` in production and over HTTPS, `SameSite=Strict`, scoped to
   the auth routes (the path follows `X-Forwarded-Prefix`, as for the OAuth state
   cookie, ADR-0007). It never appears in a body or a URL.
 - **CSRF.** `SameSite=Strict` keeps the cookie off cross-site requests, the CORS

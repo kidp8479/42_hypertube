@@ -62,4 +62,4 @@ table, `backend/src/api-clients/`):
 - **Keys are managed on `/profile`** (HYP-123): create one, see its secret
   once, revoke it. Swagger (`/api-docs`) does the same through
   `POST /api-clients`, then `POST /oauth/token`.
-  The Bruno collection (requests 46 to 56) follows the same path.
+  The Bruno collection (requests 46 to 56, and 65) follows the same path.

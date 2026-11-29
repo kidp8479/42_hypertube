@@ -115,7 +115,7 @@ flowchart LR
 
 ## 2. Session states in the SPA (HYP-45)
 
-`authReducer` (`auth-reducer.ts`): three states, five events. The events
+`authReducer` (`auth-reducer.ts`): three states, six events. The events
 that land on the same state stay distinct so a feature can react to the
 cause (e.g. a "session expired" notice).
 
@@ -127,6 +127,7 @@ stateDiagram-v2
     anonymous --> authenticated: login-success<br/>(password login or OAuth code exchange)
     authenticated --> anonymous: logout<br/>(POST /auth/logout best effort,<br/>token + query cache cleared)
     authenticated --> anonymous: session-expired<br/>(a 401 the refresh could not save)
+    authenticated --> authenticated: user-updated<br/>(own profile or language saved)
 ```
 
 `RequireAuth` shows a loading message while `loading` (only after 0.4 s,

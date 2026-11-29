@@ -61,10 +61,12 @@ Backend (`backend/src`): `<kebab-case-name>.<role>.ts`.
   `normalize-email`, `oauth-account`.
 - The **dot** separates the role: `.service`, `.controller`, `.module`,
   `.entity`, `.dto`, `.strategy`, `.guard`, `.decorator`, `.filter`,
-  `.util`, `.interface`, `.store`, `.config`, `.validation`, `.exception`.
+  `.util`, `.interface`, `.store`, `.config`, `.validation`, `.exception`,
+  `.pipe`, `.migration` (the migrations glob requires it).
   The role is visible in the file tree and greppable (`*.strategy.ts`), and
   it is what the Nest CLI generates.
-- A spec adds `.spec` after the role: `foo.service.spec.ts`.
+- A spec adds `.spec` after the role: `foo.service.spec.ts`. A suite split
+  by topic puts the topic in between: `users.controller.params.spec.ts`.
 - A new role is fine when no existing one fits, but reuse one first. The
   only file without a role is `main.ts`, Nest's bootstrap entry point.
 
@@ -143,7 +145,10 @@ navigation (the OAuth routes) is left out with `@ApiExcludeEndpoint()`:
 Rely on Nest's default success code for the verb (`GET`/`PATCH`/`DELETE` -> 200,
 `POST` -> 201). Add `@HttpCode(HttpStatus.OK)` **only** when the default is
 semantically wrong - a `POST` that does not create a resource
-(`POST /auth/login` returns a token, so it is 200). Use the `HttpStatus` enum,
+(`POST /auth/login` returns a token, so it is 200), or
+`@HttpCode(HttpStatus.NO_CONTENT)` when it answers with no body
+(`POST /auth/logout`). A route whose status depends on the case writes it by
+hand on `@Res()` (`POST /auth/refresh`: 200, or 204 with no cookie). Use the `HttpStatus` enum,
 never a bare number. Thrown `HttpException`s carry their own status and are
 unaffected by `@HttpCode`.
 

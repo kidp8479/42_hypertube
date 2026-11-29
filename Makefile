@@ -305,7 +305,7 @@ test-e2e:
 # of the root package.json, so its whole tree comes from the lockfile instead
 # of whatever was published minutes before the run (HYP-120). In the Bruno
 # app, set HYPERTUBE_HTTPS_PORT in the process environment or edit the
-# `local` environment. POST /users is rate-limited (10/h), a run uses 5: raise
+# `local` environment. POST /users is rate-limited (10/h), a run uses 8: raise
 # THROTTLE_LIMIT_MULTIPLIER in .env for dev - see api/bruno/collection.bru.
 # CI runs this same target. BRUNO_ARGS adds CLI flags (CI writes an HTML report).
 test-api:

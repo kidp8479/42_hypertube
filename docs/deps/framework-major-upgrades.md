@@ -7,7 +7,7 @@ state of each one. Re-run the attempt with the full CI gate
 affected package before changing a verdict.
 
 Snapshot date: 2026-09-09, peer ranges rechecked 2026-11-07. Node runtime
-pinned to **24** (`*/Dockerfile`, `.github/workflows/ci.yml`, `docker-compose.yml`).
+pinned to **24** (`*/Dockerfile`, `.github/workflows/ci.yml`).
 
 | Migration | From -> To | Verdict |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ pinned to **24** (`*/Dockerfile`, `.github/workflows/ci.yml`, `docker-compose.ym
 
 Types must not lead the runtime. Node is pinned to 24 in
 `backend/Dockerfile`, `frontend/Dockerfile` (`node:24-alpine`),
-`.github/workflows/ci.yml` (`node-version: '24'`), `docker-compose.yml`.
+and `.github/workflows/ci.yml` (`node-version: '24'`).
 Bumping `@types/node` alone would type-check against APIs the runtime does
 not have.
 
@@ -76,7 +76,7 @@ Kept in the `ignore:` block until then.
 TS 7 is the native-compiler rewrite. Toolchain support is not there:
 
 - `ts-jest` `29.4.15` peers `typescript: '>=4.3 <7'` - no TS 7.
-- `typescript-eslint` `8.72.1` peers `typescript: '>=4.8.4 <6.1.0'`
+- `typescript-eslint` `8.74.0` peers `typescript: '>=4.8.4 <6.1.0'`
   - no TS 7, and nothing past 6.0.x either.
 
 Both packages are on TypeScript 6.0, the ceiling `typescript-eslint`

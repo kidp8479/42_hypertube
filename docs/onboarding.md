@@ -111,8 +111,8 @@ browser checks log in with; create it the same way on a fresh database.
   --build`.
 - **The backend's watch mode can miss a new file** after a branch switch or
   a pull that adds one (a new controller): its routes answer 404 while the
-  old build keeps running. `docker restart 42-hypertube-backend-1` (or
-  `docker compose restart backend`) and check the route list in its logs.
+  old build keeps running. `docker compose restart backend` and check the
+  route list in its logs.
 - **`backend_dist` can come up root-owned** on a fresh `up`, and
   `tsc --watch` fails with `EACCES`: `docker compose exec -u root backend
   chown -R node:node /app/dist`, then restart `backend`.

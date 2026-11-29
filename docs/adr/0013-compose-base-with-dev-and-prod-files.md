@@ -51,7 +51,8 @@ The edge proxy reaches the SPA through `PROXY_FRONTEND_UPSTREAM`
 - CI runs its suites on the dev stack and also builds the prod images, so a
   Dockerfile change that breaks only prod fails the PR.
 - The prod stack enforces the real rate limits: running the Bruno collection
-  against it hits the login limit (one 429 out of 44 requests), as it should.
+  against it hits the login limit (its 7 logins against 5 a minute give
+  429s), as it should.
 - A real deployment still needs its own `.env` (secrets, `FRONTEND_ORIGIN`,
   OAuth callback URLs, `PROXY_HSTS_MAX_AGE`) and a real certificate mounted
   into `proxy_certs`.

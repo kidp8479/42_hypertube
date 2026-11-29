@@ -22,8 +22,9 @@ malformed, the process refuses to boot.
   only accepts `development | production | test`. (`synchronize` is off in
   every environment since ADR-0010; `NODE_ENV` gates SQL logging.)
 - **Type coercion in one place.** `process.env` values are always strings;
-  the schema coerces `PORT` / `DATABASE_PORT` to numbers, so the rest of
-  the code stops sprinkling `Number(...)` and `?? default`.
+  the schema coerces `PORT` / `DATABASE_PORT` to numbers. The one exception
+  is `database.config.ts`, shared with the TypeORM CLI, which runs without
+  the schema and converts `DATABASE_PORT` itself.
 - **The schema is the documentation** of every variable the app expects,
   next to `.env.example`.
 
@@ -44,8 +45,9 @@ malformed, the process refuses to boot.
 ## Consequences
 
 - One more dependency (`joi`) and a schema file to keep in sync: **adding a
-  new env variable means adding it to the schema**, or `ConfigModule`
-  rejects it as unknown / the app reads `undefined`.
+  new env variable means adding it to the schema**. `ConfigModule` accepts
+  a variable the schema does not list, but nothing then checks, coerces or
+  defaults it.
 - `ConfigModule.forRoot({ ignoreEnvFile: true })`: Compose (dev) and the
   deploy environment (prod) inject variables into the process directly;
   there is no `.env` file inside the container. Host-side unit specs never

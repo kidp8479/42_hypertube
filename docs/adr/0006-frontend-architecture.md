@@ -10,8 +10,9 @@ design and grilling session before any auth screen existed:
   file-based routing (TanStack Router, Next.js app router), not the v7
   data-router with `loader`/`action` functions.
 - **Folder layout:** by domain feature. `src/features/<domain>/` holds
-  everything for that domain (state, hooks, pages, guards): `src/features/auth/`
-  today, `src/features/movies/` and others later. Shared infrastructure with
+  everything for that domain (state, hooks, pages, guards): `src/features/auth/`,
+  `src/features/users/`, `src/features/api-keys/`, and one folder per new
+  domain. Shared infrastructure with
   no domain lives in `src/lib/` (the fetch wrapper, the token accessor, the
   QueryClient); cross-cutting composition lives in `src/app/` (the provider
   stack); the shared look-and-feel components with no domain (`Button`,
@@ -26,7 +27,7 @@ design and grilling session before any auth screen existed:
   (`lib/token.ts`), is read by the fetch wrapper at call time, and is never
   held in React state. A load bootstraps with `POST /auth/refresh` then
   `GET /users/me` (the refresh cookie, ADR-0011), and `apiFetch` refreshes
-  once on a 401 before the 401 net sees it (`docs/diagrams/auth.md`
+  ahead of the token's expiry, and once on a 401 before the 401 net sees it (`docs/diagrams/auth.md`
   section 8).
 
 Access control is expressed in the route tree, not the filesystem: protected
@@ -59,7 +60,7 @@ it is public.
   keeps each domain's state, hooks and screens together and lets a whole
   domain be reasoned about (or removed) as a unit.
 - **Context + `useReducer` over a state library.** Auth state is one small
-  state machine (three states, five events). Redux/Zustand would be a dependency
+  state machine (three states, six events). Redux/Zustand would be a dependency
   and a pattern to learn for no gain here. `useReducer` is a React fundamental
   and keeps the transition logic pure and unit-testable without React.
 - **Token in memory, read only by the wrapper** (ADR-0011). Keeping it

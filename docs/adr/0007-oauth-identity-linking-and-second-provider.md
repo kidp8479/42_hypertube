@@ -136,7 +136,8 @@ is auto-linked to it.
   user". The database constraints decide: a unique violation reruns the
   whole resolution once, which then finds the winner's link, its user by
   email (claimed if unverified, as above), or a free username. A second
-  violation is rethrown and becomes the 409.
+  violation is rethrown, and the callback's `OAuthCallbackFilter` turns it
+  into a redirect to `/oauth/callback?error=failed`.
 - The cost for a legitimate user: registering locally (or changing one's
   email) then signing in with a provider at that address claims one's own
   account (password, sessions and other links revoked). The password reset
