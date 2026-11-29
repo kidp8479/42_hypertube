@@ -51,14 +51,14 @@ reset, email change) are open too.
 
 ## 3. Getting it running
 
-Needs Docker (or rootless Podman with `podman-compose`), GNU Make and
+Needs Docker with the Compose v2 plugin, GNU Make and
 Node.js 24 (the version the images run, for the host-side gates).
 
 ```sh
 git clone git@github.com:kidp8479/42_hypertube.git && cd 42_hypertube
 cp .env.example .env    # then fill it, below
 make install            # host tooling, both packages, git hooks
-make up                 # dev stack; Docker or Podman, auto-detected
+make up                 # dev stack
 ```
 
 Open **https://localhost:8443** and accept the self-signed certificate once
@@ -108,7 +108,7 @@ browser checks log in with; create it the same way on a fresh database.
   (`docker compose restart backend` if it was running). After a pull that
   changes a Dockerfile or adds a volume, rebuild once (`make up` does not):
   `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
-  --build` (`podman-compose` takes the same arguments).
+  --build`.
 - **The backend's watch mode can miss a new file** after a branch switch or
   a pull that adds one (a new controller): its routes answer 404 while the
   old build keeps running. `docker restart 42-hypertube-backend-1` (or

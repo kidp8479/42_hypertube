@@ -6,7 +6,7 @@ machine. The developer setup with the dev stack and the test suites is in
 
 ## Needs
 
-Docker with Compose (or rootless Podman with `podman-compose`) and GNU Make.
+Docker with the Compose v2 plugin and GNU Make.
 Node.js is only needed to run the test suites from the host.
 
 ## Steps

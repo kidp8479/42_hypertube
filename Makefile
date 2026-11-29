@@ -2,10 +2,8 @@
 # Configuration                                                                #
 # ---------------------------------------------------------------------------- #
 
-# Auto-detect the compose CLI: prefer the Docker Compose v2 plugin, fall
-# back to podman-compose on machines that only have that (e.g. the school
-# Podman setup). Override explicitly if needed, e.g. `make COMPOSE_CLI=podman-compose up`.
-COMPOSE_CLI := $(shell docker compose version >/dev/null 2>&1 && echo "docker compose" || echo "podman-compose")
+# The Docker Compose v2 plugin.
+COMPOSE_CLI := docker compose
 
 # The dev stack is the shared file plus the dev one, the prod stack the
 # shared file plus the prod one (HYP-17, ADR-0013). A personal, git-ignored
@@ -15,16 +13,12 @@ OVERRIDE := $(if $(wildcard docker-compose.override.yml),-f docker-compose.overr
 COMPOSE := $(COMPOSE_CLI) -f docker-compose.yml -f docker-compose.dev.yml $(OVERRIDE)
 COMPOSE_PROD := $(COMPOSE_CLI) -f docker-compose.yml -f docker-compose.prod.yml $(OVERRIDE)
 
-# The plain container CLI (for label-scoped cleanup that compose can't do
-# portably): `docker` when the Compose v2 plugin is present, `podman` otherwise.
-CONTAINER := $(if $(filter docker,$(firstword $(COMPOSE_CLI))),docker,podman)
-
 # Host port of the edge proxy (HYP-71): the one way into the stack. Read from
 # .env like compose does, 8443 when unset.
 HTTPS_PORT := $(or $(shell sed -n 's/^HYPERTUBE_HTTPS_PORT=//p' .env 2>/dev/null | tail -1),8443)
 
 # Compose derives the project name from the directory name; volumes are then
-# named `<project>_<key>` on both docker compose and podman-compose.
+# named `<project>_<key>`.
 PROJECT := $(notdir $(CURDIR))
 
 .PHONY: help \
@@ -199,18 +193,18 @@ fclean:
 	$(COMPOSE) down --volumes --remove-orphans --rmi local
 	@# The backend and frontend images carry a name per target (ADR-0013),
 	@# which `--rmi local` skips: removed by name, the missing ones ignored.
-	-@$(CONTAINER) rmi hypertube-backend:dev hypertube-frontend:dev \
+	-@docker rmi hypertube-backend:dev hypertube-frontend:dev \
 	  hypertube-backend:prod hypertube-frontend:prod >/dev/null 2>&1
 
 # Reset just the database. `down` (no --volumes) removes every container but
-# keeps all named volumes, so we then drop only db_data by name (portable:
-# compose names volumes `<project>_db_data` on both docker and podman-compose).
+# keeps all named volumes, so we then drop only db_data by name (compose
+# names it `<project>_db_data`).
 # Much faster than fclean: the node_modules volumes and built images stay, so
 # the next `up` needs no rebuild or npm ci - only the containers and a fresh
 # database are recreated. `-` lets it pass when the volume isn't there.
 wipe-db:
 	$(COMPOSE) down
-	-$(CONTAINER) volume rm $(PROJECT)_db_data
+	-docker volume rm $(PROJECT)_db_data
 	@echo "Database gone. 'make up' recreates a fresh one."
 
 # ---------------------------------------------------------------------------- #

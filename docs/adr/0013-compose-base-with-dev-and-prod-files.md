@@ -27,8 +27,8 @@ The edge proxy reaches the SPA through `PROXY_FRONTEND_UPSTREAM`
   (`CLAUDE.md`) does not become five. A standalone prod file would copy every
   service and drift.
 - **Removing is not possible in an override.** Compose merges an override
-  into the file below it and cannot drop a bind mount portably (`!reset` is
-  recent Docker Compose and not a given in `podman-compose`). So the dev-only
+  into the file below it and cannot drop a bind mount without `!reset`, a
+  recent Docker Compose addition. So the dev-only
   mounts live in the dev file, not in the shared file.
 - **`make up` is unchanged.** The everyday command keeps building the dev
   stack; prod is opt-in.
@@ -36,8 +36,7 @@ The edge proxy reaches the SPA through `PROXY_FRONTEND_UPSTREAM`
   preview server as a local check, not a production server. nginx already
   serves the built SPA in the frontend's `prod` stage, with a fallback to
   `index.html` for client-side routes.
-- **Files named explicitly in the Makefile.** Podman and Docker then build the
-  same stack. `docker-compose.override.yml`, the name Compose would pick up on
+- **Files named explicitly in the Makefile.** `docker-compose.override.yml`, the name Compose would pick up on
   its own, stays free for a personal, git-ignored override; the Makefile adds
   it on top of either stack when present.
 

@@ -18,5 +18,5 @@ RUN chmod +x /docker-entrypoint.d/*.sh
 # default.conf.template (HYP-81).
 ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 
-# Unprivileged ports: rootless Podman (school) cannot bind 80 / 443.
+# Unprivileged ports: no root needed to bind them on the host.
 EXPOSE 8080 8443

@@ -31,8 +31,8 @@ the Vite dev proxy) and `/api-docs` to the backend.
   `proxy/docker-entrypoint.d/05-self-signed-cert.sh` into the `proxy_certs`
   volume, never committed. A real certificate is a mount of `tls.crt` and
   `tls.key` on that volume, no config change.
-- **Non-privileged ports** (8080 redirect, 8443 TLS, configurable): rootless
-  Podman at school cannot bind 80 and 443.
+- **Non-privileged ports** (8080 redirect, 8443 TLS, configurable): no root
+  is needed to bind them on the host.
 - **HSTS is off by default** (`PROXY_HSTS_MAX_AGE=0`). HSTS is keyed on the
   host name, not the port: sent from `https://localhost` it would make the
   browser upgrade every other localhost port (the direct backend and Vite
