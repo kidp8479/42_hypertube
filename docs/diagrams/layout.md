@@ -34,7 +34,7 @@ page.
 flowchart LR
     S{"auth state"} -- "loading / anonymous" --> A["row 1: brand, language"]
     S -- "authenticated" --> B["row 1: brand, language,<br/>account (initial + username), Log out"]
-    B --> N["row 2: section links<br/>(Library; orange underline = current page)"]
+    B --> N["row 2: section links<br/>(Library, My profile;<br/>orange underline = current page)"]
 ```
 
 On a phone (below 640 px) the language label and the username are for

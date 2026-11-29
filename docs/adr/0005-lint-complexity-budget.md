@@ -50,10 +50,11 @@ test structure, not slop.
    first run.
 2. **check** - a local PostToolUse hook (`lint-feedback.sh`): runs ESLint on
    each file just written and feeds warnings back in-session.
-
-Layers 1 and 2 are agent tooling kept under `.claude/` during development;
-they are not part of the submitted tree. Layer 3 is what ships.
 3. **gate** - this ADR: the ratchet at commit / CI time.
+
+Layers 1 and 2 are agent tooling under `.claude/`, tracked in the repo and
+removed from the submitted branch (`docs/defense/README.md`). Layer 3 is
+what ships.
 
 ## Consequences
 

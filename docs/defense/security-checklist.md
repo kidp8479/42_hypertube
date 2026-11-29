@@ -32,7 +32,7 @@ future query loads it anyway.
 
 | Control | Where |
 |---|---|
-| All data access goes through the TypeORM repository / query builder; no string concatenation with user input | each repository is injected only in its own module's services (`users/`, `sessions/`, `api-clients/`, and `auth.service.ts` for `oauth_account`) |
+| All data access goes through the TypeORM repository / query builder; no string concatenation with user input | each repository is injected only in its own module's services (`users/`, `sessions/`, `api-clients/`, and `auth.service.ts` / `account-claim.service.ts` for `oauth_account`) |
 | Parameterised `where` in the hand-written queries | `UsersService.findWithPassword(where, params)`, called with `'user.email = :email'` and `'LOWER(user.username) = LOWER(:identifier)'`: the value always travels as a parameter |
 | Numeric route params validated before any query is built | `users.controller.ts` `@Param('id', ParseIdPipe)` (`common/pipes/parse-id.pipe.ts`) - a non-numeric or out-of-range `:id` is 400 before the service runs, so no query is built from `NaN` | 
 | Proof | `users.controller.params.spec.ts`; code review - grep for template strings in `.where(` / `.query(` returns nothing |
@@ -125,7 +125,7 @@ before the token check runs. The counter is in-process
 | Control | Where | Proof |
 |---|---|---|
 | `PATCH /users/:id` and `DELETE /users/:id` return `403` unless `req.user.id === :id` | `users.controller.ts` `update()` / `remove()` | `users.controller.spec.ts` |
-| `DELETE /api-clients/:id` returns `403` on another user's key, `404` on an unknown one; every `/api-clients` route acts on the caller's own keys | `api-clients.service.ts` `remove()` | `api-clients.service.spec.ts`, Bruno 55 |
+| `DELETE /api-clients/:id` returns `403` on another user's key, `404` on an unknown one; every `/api-clients` route acts on the caller's own keys | `api-clients.service.ts` `remove()` | `api-clients.service.spec.ts`; Bruno 55 (revoking one's own key) |
 | Any profile can be read, but the email stays private (subject III.1, III.4): `GET /users` gives `id` and `username` only, `GET /users/:id` gives `id`, `username` and `profilePicture` to anyone but the owner, who gets the full profile | `users.controller.ts` `findAll()`, `users.service.ts` `findOneForViewer()`, `dto/user-summary.dto.ts`, `dto/public-user.dto.ts` | `users.service.spec.ts` (owner or not), `users.controller.fields.spec.ts` (what is serialized), Bruno 08 and 10 |
 
 ## 9. Error handling / information leakage
@@ -148,7 +148,7 @@ before the token check runs. The counter is in-process
 | Dependency CVEs | Dependabot (policy in `docs/deps/`) |
 | TLS terminated at the edge proxy (self-signed in dev, a mounted certificate elsewhere); HTTP redirects to HTTPS; `nosniff` and frame options at the edge; HSTS only when `PROXY_HSTS_MAX_AGE` is set. helmet and the CSP on the backend and the SPA server, one owner per header | `proxy/`, ADR-0009, ADR-0014 |
 | Edge proxy hardening from the web-security-review of HYP-71 (HYP-73): the HTTP redirect goes to a configured name, not the Host header; the access log keeps no query string or Referer (OAuth codes); `X-Forwarded-For` is set in every location | `proxy/templates/default.conf.template`, `proxy/snippets/`, ADR-0009 |
-| CORS locked to a single configured origin (no `*`, no credentialed requests: the SPA is served from the same origin as the API behind the proxy, so the refresh cookie needs none) | `main.ts` `enableCors` (`FRONTEND_ORIGIN`, required at boot) |
+| CORS locked to a single configured origin (no `*`, no credentialed requests: the SPA is served from the same origin as the API behind the proxy, so the refresh cookie needs none) | `main.ts` `enableCors` (`FRONTEND_ORIGIN`, validated at boot, default `http://localhost:5173`) |
 | Every backend response is `Cache-Control: no-store`: per-user data is never replayed from the browser cache (a stale profile after a reload) nor left on disk after logout | `config/no-store.config.ts` (`no-store.config.spec.ts`, Bruno 09) |
 
 ## 11. Schema / data integrity

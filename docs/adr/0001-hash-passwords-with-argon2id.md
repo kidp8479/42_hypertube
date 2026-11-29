@@ -31,6 +31,8 @@ and verify with `argon2.verify` at login.
 - The `User.password` column is `varchar(255)` and `select: false` - the
   argon2id encoded hash (~97 chars) fits, and it never leaves the DB by
   accident. The column is nullable: an account created through OAuth has
-  no password, and linking an OAuth identity clears a local one (ADR-0007).
-- Same hashing approach is reused for password-reset tokens - to be
-  recorded in its own ADR when that flow is built.
+  no password, and an OAuth login that claims an unverified account clears
+  its password (ADR-0007).
+- argon2id is for passwords only. Random secrets (refresh tokens, API keys)
+  are hashed with SHA-256: a fast hash fits a high-entropy secret
+  (ADR-0011).

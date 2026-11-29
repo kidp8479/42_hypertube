@@ -25,8 +25,8 @@ writes a **fragmented MP4** to the HTTP response while it reads:
 
 ## Consequences
 
-- ffmpeg (and ffprobe, to read the codecs) is installed in both backend
-  images.
+- ffmpeg (and ffprobe, to read the codecs) goes into both backend images
+  when the transcoder is built.
 - A transcoded stream cannot seek ahead of what is downloaded; the piece
   selection (ADR-0020) follows the requested position.
 - The film's own file is the one kept on disk and deleted after a month

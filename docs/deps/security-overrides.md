@@ -32,6 +32,7 @@ Drop an entry once a Bruno release ships the patched version itself.
 
 | Override | Where | Note |
 |---|---|---|
+| `multer` `^2.5.0` | backend | DoS through a `fileFilter` still pending when the request is torn down (GHSA-q7qp-rjg7-q26m, high), reachable from the profile picture upload (HYP-38). Same major. Drop once `@nestjs/platform-express` declares 2.5.0+ itself |
 | `minimatch` `^11.0.1` | backend, frontend | ReDoS in glob patterns. Only build tooling uses it (ESLint, Jest, Compodoc), on our own config. 3/10 to 11: lint still catches a planted error, tests, build and `make doc` pass |
 | `i18next` `^26.3.4` | backend | `deepExtend` recursing into inherited built-ins (DoS). Compodoc pins 26.3.3 for its own UI strings; same major, `make doc` still generates the docs. Drop once a Compodoc release ships a patched i18next |
 
@@ -39,9 +40,10 @@ Drop an entry once a Bruno release ships the patched version itself.
 
 - `deepmerge` (backend, low): the advisory covers every version from 4.2.0,
   there is no patched release. Only Jest uses it, on our own config.
-- `glob` 10 (backend dev tooling, moderate): the patched line is 14, under
-  Jest's coverage plugin (`babel-plugin-istanbul`); a forced jump would be
-  a larger risk than a timeout bypass in a build tool.
+- `glob` 10 and 13 (backend dev tooling, moderate): the patched line is 14.
+  Jest pulls 13 (`jest-config`, `@jest/reporters`, `jest-runtime`) and its
+  coverage plugin pulls 10 (`test-exclude`); a forced jump would be a larger
+  risk than a timeout bypass in a build tool.
 
 `npm audit --omit=dev` is clean in both packages: nothing above reaches the
 running app.
