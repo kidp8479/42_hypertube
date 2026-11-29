@@ -106,10 +106,9 @@
     "testEnvironment": "node"
   },
   "allowScripts": {
-    "argon2@0.45.1": true
+    "argon2@0.45.2": true
   },
   "overrides": {
-    "multer": "^2.5.0",
     "minimatch": "^11.0.1",
     "i18next": "^26.3.4"
   }
