@@ -33,6 +33,7 @@ Drop an entry once a Bruno release ships the patched version itself.
 | Override | Where | Note |
 |---|---|---|
 | `minimatch` `^11.0.1` | backend, frontend | ReDoS in glob patterns. Only build tooling uses it (ESLint, Jest, Compodoc), on our own config. 3/10 to 11: lint still catches a planted error, tests, build and `make doc` pass |
+| `i18next` `^26.3.4` | backend | `deepExtend` recursing into inherited built-ins (DoS). Compodoc pins 26.3.3 for its own UI strings; same major, `make doc` still generates the docs. Drop once a Compodoc release ships a patched i18next |
 
 ## Left on purpose
 
